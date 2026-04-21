@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}">
+</head>
+<body>
+    <body class="{% if dark_mode == 1 %}dark-mode{% endif %} text-{{ text_size }}"></body>
+    <!-- Navigation Bar -->
+     <nav class="navbar">
+        <div class="logo">GLH</div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('shop') }}">Shop</a></li>
+            {% if session.get('role') == 'producer' %}
+            <li><a href="{{ url_for('producer') }}">Management</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('account') }}">Account</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="farms-section">
+    <h2>Our Local Farms</h2>
+
+    <!-- Farm 1 -->
+    <div class="farm-card">
+        <img src="{{ url_for('static', filename='images/chickens.jpg') }}" alt="Chicken Farm">
+
+        <div class="farm-info">
+            <h2>Chicken Farm</h2>
+
+            <p class="location">Eaglescliffe, 4 miles</p>
+
+            <span class="tag">Free-Range Eggs</span>
+
+            <p class="description">
+                Our chicken farm provides high-quality free-range eggs, ensuring ethical
+                farming practices and excellent animal welfare standards.
+            </p>
+
+            <h4>Farming Methods:</h4>
+            <div class="badges">
+                <span>Farming Method 1</span>
+                <span>Farming Method 2</span>
+                <span>Farming Method 3</span>
+            </div>
+
+            <h4>Certifications:</h4>
+            <div class="badges">
+                <span>Badge 1</span>
+                <span>Badge 2</span>
+            </div>
+        </div>
+    </div>
+
+    <section class="farms-section">
+
+    <!-- Farm 2 -->
+    <div class="farm-card">
+        <img src="{{ url_for('static', filename='images/cows.jpg') }}" alt="Cow Farm">
+
+        <div class="farm-info">
+            <h2>Cow Farm</h2>
+
+            <p class="location">Yarm, 10 miles</p>
+
+            <span class="tag">Free-Range Milk</span>
+
+            <p class="description">
+                Cow farm provides high-quality free-range milk, ensuring ethical
+                farming practices and excellent animal welfare standards.
+            </p>
+
+            <h4>Farming Methods:</h4>
+            <div class="badges">
+                <span>Farming Method 1</span>
+                <span>Farming Method 2</span>
+                <span>Farming Method 3</span>
+            </div>
+
+            <h4>Certifications:</h4>
+            <div class="badges">
+                <span>Badge 1</span>
+                <span>Badge 2</span>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Farm 3 -->
+    <div class="farm-card">
+        <img src="{{ url_for('static', filename='images/fruits.jpg') }}" alt="Fruit Farm">
+
+        <div class="farm-info">
+            <h2>Fruit Farm</h2>
+
+            <p class="location">Middlesbrough, 2 miles</p>
+
+            <span class="tag">Fruits</span>
+
+            <p class="description">
+                Our fruit farm provides high-quality fresh fruits, ensuring seasonal variety and exceptional taste.
+            </p>
+
+            <h4>Farming Methods:</h4>
+            <div class="badges">
+                <span>Farming Method 1</span>
+                <span>Farming Method 2</span>
+                <span>Farming Method 3</span>
+            </div>
+
+            <h4>Certifications:</h4>
+            <div class="badges">
+                <span>Badge 1</span>
+                <span>Badge 2</span>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Footer -->
+
+    <footer>
+        <p>&copy;  {{ current_year }} Greenfield Local Hub. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

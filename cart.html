@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}">
+</head>
+<body>
+<body class="{% if dark_mode == 1 %}dark-mode{% endif %} text-{{ text_size }}"></body>
+<nav class="navbar">
+    <div class="logo">GLH</div>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('shop') }}">Shop</a></li>
+        <li><a href="{{ url_for('cart') }}">Cart</a></li>
+    </ul>
+</nav>
+
+<div class="cart-container">
+
+    <h1>Your Cart</h1>
+
+    {% if items %}
+
+        <div class="cart-items">
+
+            {% for item in items %}
+            <div class="cart-card">
+                <div class="cart-info">
+                    <h3>{{ item.product.name }}</h3>
+                    <p>Price: £{{ item.product.price }}</p>
+                    <p>Quantity: {{ item.quantity }}</p>
+                </div>
+
+                <div class="cart-total">
+                    <p><strong>Subtotal:</strong> £{{ item.subtotal }}</p>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="cart-summary">
+            <h2>Total: £{{ total }}</h2>
+
+            <form method="POST" action="{{ url_for('checkout') }}">
+                <button type="submit" class="checkout-btn">Checkout</button>
+            </form>
+        </div>
+
+    {% else %}
+        <p class="empty-cart">Your cart is empty.</p>
+    {% endif %}
+
+    <a href="{{ url_for('shop') }}" class="back-link">← Back to shop</a>
+
+</div>
+
+</body>
+</html>

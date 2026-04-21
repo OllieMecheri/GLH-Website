@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}">
+
+    <style>
+        body {
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .settings-container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .setting-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="checkbox"] {
+            transform: scale(1.2);
+            margin-right: 10px;
+        }
+
+        select {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 15px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+<body class="{% if dark_mode == 1 %}dark-mode{% endif %} text-{{ text_size }}"></body>
+<nav class="navbar">
+    <div class="logo">GLH</div>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('shop') }}">Shop</a></li>
+        <li><a href="{{ url_for('account') }}">Account</a></li>
+    </ul>
+</nav>
+
+<div class="settings-container">
+
+    <h1>Account Settings</h1>
+
+    <form method="POST">
+
+        <!-- Dark Mode -->
+        <div class="setting-group">
+            <label>
+                <input type="checkbox" name="dark_mode"
+                {% if user.dark_mode == 1 %}checked{% endif %}>
+                Enable Dark Mode
+            </label>
+        </div>
+
+        <!-- Text Size -->
+        <div class="setting-group">
+            <label for="text_size">Text Size</label>
+            <select name="text_size">
+                <option value="small" {% if user.text_size == 'small' %}selected{% endif %}>Small</option>
+                <option value="medium" {% if user.text_size == 'medium' %}selected{% endif %}>Medium</option>
+                <option value="large" {% if user.text_size == 'large' %}selected{% endif %}>Large</option>
+            </select>
+        </div>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <a href="{{ url_for('account') }}" class="back-link">← Back to Account</a>
+
+</div>
+
+</body>
+</html>

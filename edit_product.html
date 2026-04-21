@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Product</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}">
+</head>
+<body>
+<body class="{% if dark_mode == 1 %}dark-mode{% endif %} text-{{ text_size }}"></body>
+<div class="form-container">
+    <h2>Edit Product</h2>
+
+    <form method="POST">
+        <label>Product Name</label>
+        <input type="text" name="name" value="{{ product.name }}" required>
+
+        <label>Price (£)</label>
+        <input type="number" name="price" step="0.01" min="0" value="{{ product.price }}" required>
+
+        <label>Stock</label>
+        <input type="number" name="stock" min="0" value="{{ product.stock }}" required>
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <a href="{{ url_for('producer') }}" class="back-link">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>

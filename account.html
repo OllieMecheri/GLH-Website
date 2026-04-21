@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}">
+
+    <style>
+        body {
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .account-container {
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .menu-card {
+            display: flex;
+            align-items: center;
+            background: #e9e9e9;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            text-decoration: none;
+            color: black;
+            transition: 0.2s;
+        }
+
+        .menu-card:hover {
+            background: #ddd;
+        }
+
+        .icon {
+            font-size: 28px;
+            margin-right: 20px;
+            color: #4CAF50;
+        }
+
+        .menu-text h2 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .menu-text p {
+            margin: 5px 0 0;
+            color: #555;
+        }
+
+        .badge {
+            background: #b7e1b0;
+            padding: 5px 10px;
+            border-radius: 10px;
+            margin-left: 10px;
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background: #b7d7a8;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .stat-box h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .stat-box p {
+            margin-top: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+<body class="{% if dark_mode == 1 %}dark-mode{% endif %} text-{{ text_size }}"></body>
+<nav class="navbar">
+    <div class="logo">GLH</div>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('shop') }}">Shop</a></li>
+        {% if session.get('role') == 'producer' %}
+        <li><a href="{{ url_for('producer') }}">Management</a></li>
+        {% endif %}
+        <li><a href="{{ url_for('account') }}">Account</a></li>
+    </ul>
+</nav>
+
+<div class="account-container">
+
+    <!-- ORDER HISTORY -->
+    <a href="{{ url_for('orders') }}" class="menu-card">
+        <div class="icon">📦</div>
+        <div class="menu-text">
+            <h2>
+                Order History
+                <span class="badge">{{ total_orders }} recent</span>
+            </h2>
+            <p>View past orders and track deliveries</p>
+        </div>
+    </a>
+
+    <!-- LOYALTY -->
+    <div class="menu-card">
+        <div class="icon">🎁</div>
+        <div class="menu-text">
+            <h2>Loyalty Rewards</h2>
+            <p>You have {{ points }} points available</p>
+        </div>
+    </div>
+
+    <!-- ACCOUNT SETTINGS -->
+    <a href="{{ url_for('settings') }}" class="menu-card">
+        <div class="icon">⚙️</div>
+        <div class="menu-text">
+            <h2>Account Settings</h2>
+            <p>Update your preferences and accessibility</p>
+        </div>
+    </a>
+
+    <!-- STATS -->
+    <div class="stats">
+
+        <div class="stat-box">
+            <h1>{{ total_orders }}</h1>
+            <p>Total Orders</p>
+        </div>
+
+        <div class="stat-box">
+            <h1>£{{ total_spent }}</h1>
+            <p>Total Spent</p>
+        </div>
+
+        <div class="stat-box">
+            <h1>{{ points }}</h1>
+            <p>Loyalty Points</p>
+        </div>
+
+    </div>
+
+    <div style="margin-top:30px;">
+        <a href="{{ url_for('login') }}">Switch Account</a> |
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+</div>
+
+</body>
+</html>

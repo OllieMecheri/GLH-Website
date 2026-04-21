@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}">
+</head>
+<body>
+    <body class="{% if dark_mode == 1 %}dark-mode{% endif %} text-{{ text_size }}"></body>
+    <!-- Navigation Bar -->
+     <nav class="navbar">
+        <div class="logo">GLH</div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('shop') }}">Shop</a></li>
+            {% if session.get('role') == 'producer' %}
+            <li><a href="{{ url_for('producer') }}">Management</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('account') }}">Account</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="why-section">
+    <h2>Why Choose Greenfield Local Hub</h2>
+    <p class="subtitle">
+        We're committed to sustainable farming practices and delivering the highest quality products
+    </p>
+
+    <div class="why-container">
+        <div class="why-card">
+            <div class="icon">🌱</div>
+            <h3>100% Local</h3>
+            <p>All products from local producers within 50 miles, supporting our regional economy</p>
+        </div>
+
+        <div class="why-card">
+            <div class="icon">💚</div>
+            <h3>Transparent Pricing</h3>
+            <p>Know exactly where your money goes - fair prices for producers and customers</p>
+        </div>
+
+        <div class="why-card">
+            <div class="icon">👥</div>
+            <h3>Community Driven</h3>
+            <p>Building stronger connections between local producers and consumers</p>
+        </div>
+    </div>
+</section>
+<section class="pricing-section">
+    <h1>Transparent Pricing</h1>
+    <p class="subtitle">
+        We believe in complete transparency so you know exactly where your money goes.
+    </p>
+
+    <div class="pricing-box">
+        <h3>Where your money goes:</h3>
+
+        <div class="price-row">
+            <span>To the Producer</span>
+            <span>70%</span>
+        </div>
+        <hr>
+
+        <div class="price-row">
+            <span>Hub Operations and Distribution</span>
+            <span>20%</span>
+        </div>
+        <hr>
+
+        <div class="price-row">
+            <span>Platform & Payment Processing</span>
+            <span>10%</span>
+        </div>
+    </div>
+</section>
+    <!-- Footer -->
+
+    <footer>
+        <p>&copy;  {{ current_year }} Greenfield Local Hub. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

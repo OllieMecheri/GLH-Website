@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}">
+</head>
+<body>
+    <body class="{% if dark_mode == 1 %}dark-mode{% endif %} text-{{ text_size }}"></body>
+    <div class="form-container">
+        <h1>Add New Product</h1>
+
+        {% with messsages = get_flashed_messages(with_categories=true) %}
+             {% for category, message in messages %}
+                <p class="flash {{category }}">{{ message }}</p>
+             {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Product Name</label>
+            <input type="text" name="name" required>
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Fruit">Fruit</option>
+                <option value="Dairy">Dairy</option>
+            </select>
+
+            <label>Price (£)</label>
+            <input type="number" name="price" step="0.01" min="0" required>
+
+            <label>Stock Quantity</label>
+            <input type="number" name="stock" min="0" required>
+
+            <label>Image filename</label>
+            <input type="text" name="img" placeholder="e.g. produce.jpg" required>
+
+            <button type="submit">Add Product</button>
+        </form>
+
+        <a href="{{ url_for('producer') }}" class="back-link">← Back to Dashboard</a>
+    </div>
+</body>
+</html>
